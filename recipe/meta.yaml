@@ -1,0 +1,44 @@
+{% set name = "scryer" %}
+{% set version = "0.3.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  entry_points:
+    - scryer = scryer.cli:main
+
+requirements:
+  host:
+    - python >=3.12
+    - pip
+    - hatchling >=1.20.0
+  run:
+    - python >=3.12
+    - aurarouter >=0.5.8
+    - pydantic >=2.9.0,<3.0.0
+    - jsonschema >=4.20.0
+    - pillow >=10.0.0
+    - pyyaml >=6.0.0
+
+test:
+  imports:
+    - scryer
+
+about:
+  home: https://auracoredynamics.com/
+  license: Apache-2.0
+  license_family: Apache
+  summary: Two-phase lossless document and image context extraction library powered by AuraRouter
+
+extra:
+  recipe-maintainers:
+    - auracoredynamics
+
